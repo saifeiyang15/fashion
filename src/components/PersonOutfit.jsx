@@ -1,10 +1,22 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 
 const PersonOutfit = () => {
   const [selectedStyle, setSelectedStyle] = useState('casual');
   const [selectedOutfit, setSelectedOutfit] = useState(null);
   const [currentWearing, setCurrentWearing] = useState(null);
   const [showAvatar, setShowAvatar] = useState(true);
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [userInfo, setUserInfo] = useState(null);
+  const [showProfile, setShowProfile] = useState(false);
+  const [tryOnHistory, setTryOnHistory] = useState([]);
+
+  useEffect(() => {
+    const ONEDAY_CONFIG = window.ONEDAY_CONFIG || window.parent?.window?.ONEDAY_CONFIG;
+    if (ONEDAY_CONFIG?.user) {
+      setIsLoggedIn(true);
+      setUserInfo(ONEDAY_CONFIG.user);
+    }
+  }, []);
 
   const styles = [
     { id: 'casual', name: '休闲风', icon: 'fa-tshirt' },
@@ -42,12 +54,153 @@ const PersonOutfit = () => {
 
   const handleTryOn = (outfit) => {
     setCurrentWearing(outfit);
+    setTryOnHistory(prev => {
+      const newHistory = [outfit, ...prev.filter(item => item.id !== outfit.id)];
+      return newHistory.slice(0, 10);
+    });
     setSelectedOutfit(null);
+  };
+
+  const handleLogin = () => {
+    const mockUser = {
+      workid: 'demo001',
+      name: '时尚达人',
+      headImg: 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=200'
+    };
+    setIsLoggedIn(true);
+    setUserInfo(mockUser);
+  };
+
+  const handleLogout = () => {
+    setIsLoggedIn(false);
+    setUserInfo(null);
+    setTryOnHistory([]);
+    setCurrentWearing(null);
   };
 
   return (
     <div className="px-4 pt-6 pb-4">
-      {showAvatar && (
+      <div className="mb-6 flex items-center justify-between">
+        <div>
+          <h1 className="text-2xl font-bold text-gray-800">人物搭配</h1>
+          <p className="text-sm text-gray-500">发现你的专属风格</p>
+        </div>
+        {isLoggedIn ? (
+          <div className="flex items-center gap-3">
+            <button
+              onClick={() => setShowProfile(!showProfile)}
+              className="flex items-center gap-2 bg-white rounded-full px-3 py-2 card-shadow smooth-transition active:scale-95"
+            >
+              <img
+                src={userInfo?.headImg}
+                alt={userInfo?.name}
+                className="w-8 h-8 rounded-full object-cover"
+              />
+              <span className="text-sm font-medium text-gray-800">{userInfo?.name}</span>
+            </button>
+          </div>
+        ) : (
+          <button
+            onClick={handleLogin}
+            className="bg-gradient-to-r from-primary to-secondary text-white px-6 py-2 rounded-full text-sm font-semibold smooth-transition active:scale-95"
+          >
+            <i className="fas fa-sign-in-alt mr-2"></i>
+            登录
+          </button>
+        )}
+      </div>
+
+      {showProfile && isLoggedIn && (
+        <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4" onClick={() => setShowProfile(false)}>
+          <div className="bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+            <div className="relative bg-gradient-to-br from-primary to-secondary p-6 rounded-t-3xl">
+              <button
+                onClick={() => setShowProfile(false)}
+                className="absolute top-4 right-4 w-10 h-10 bg-white bg-opacity-20 rounded-full flex items-center justify-center"
+              >
+                <i className="fas fa-times text-white"></i>
+              </button>
+              <div className="flex flex-col items-center text-white">
+                <img
+                  src={userInfo?.headImg}
+                  alt={userInfo?.name}
+                  className="w-24 h-24 rounded-full object-cover border-4 border-white shadow-lg mb-4"
+                />
+                <h2 className="text-2xl font-bold mb-1">{userInfo?.name}</h2>
+                <p className="text-sm opacity-90">ID: {userInfo?.workid}</p>
+              </div>
+            </div>
+            
+            <div className="p-6">
+              <div className="mb-6">
+                <h3 className="text-lg font-semibold text-gray-800 mb-3 flex items-center gap-2">
+                  <i className="fas fa-history text-primary"></i>
+                  试穿记录
+                </h3>
+                {tryOnHistory.length > 0 ? (
+                  <div className="space-y-3">
+                    {tryOnHistory.map((item, index) => (
+                      <div key={index} className="flex items-center gap-3 bg-gray-50 rounded-xl p-3">
+                        <img
+                          src={item.image}
+                          alt={item.name}
+                          className="w-16 h-16 rounded-lg object-cover"
+                        />
+                        <div className="flex-1">
+                          <p className="text-sm font-semibold text-gray-800">{item.name}</p>
+                          <p className="text-xs text-gray-500">{item.price}</p>
+                        </div>
+                        <button
+                          onClick={() => handleTryOn(item)}
+                          className="bg-primary text-white px-3 py-1 rounded-full text-xs smooth-transition active:scale-95"
+                        >
+                          再次试穿
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="text-sm text-gray-500 text-center py-4">暂无试穿记录</p>
+                )}
+              </div>
+
+              <div className="space-y-3">
+                <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                  <div className="flex items-center gap-3">
+                    <i className="fas fa-heart text-primary text-xl"></i>
+                    <span className="text-sm font-medium text-gray-800">我的收藏</span>
+                  </div>
+                  <i className="fas fa-chevron-right text-gray-400"></i>
+                </div>
+                <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                  <div className="flex items-center gap-3">
+                    <i className="fas fa-shopping-bag text-primary text-xl"></i>
+                    <span className="text-sm font-medium text-gray-800">购物车</span>
+                  </div>
+                  <i className="fas fa-chevron-right text-gray-400"></i>
+                </div>
+                <div className="flex items-center justify-between p-4 bg-gray-50 rounded-xl">
+                  <div className="flex items-center gap-3">
+                    <i className="fas fa-cog text-primary text-xl"></i>
+                    <span className="text-sm font-medium text-gray-800">设置</span>
+                  </div>
+                  <i className="fas fa-chevron-right text-gray-400"></i>
+                </div>
+              </div>
+
+              <button
+                onClick={handleLogout}
+                className="w-full mt-6 bg-gray-100 text-gray-700 py-3 rounded-full text-sm font-semibold smooth-transition active:scale-98"
+              >
+                <i className="fas fa-sign-out-alt mr-2"></i>
+                退出登录
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {showAvatar && isLoggedIn && (
         <div className="mb-6 bg-gradient-to-br from-pink-100 to-purple-100 rounded-3xl p-6 card-shadow">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg font-bold text-gray-800">虚拟试衣间</h2>
@@ -99,7 +252,7 @@ const PersonOutfit = () => {
         </div>
       )}
 
-      {selectedOutfit ? (
+      {!showProfile && selectedOutfit ? (
         <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4" onClick={() => setSelectedOutfit(null)}>
           <div className="bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
             <div className="relative">
@@ -180,12 +333,9 @@ const PersonOutfit = () => {
         </div>
       ) : null}
 
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-800 mb-2">人物搭配</h1>
-        <p className="text-sm text-gray-500">发现你的专属风格</p>
-      </div>
-
-      <div className="flex gap-2 mb-6 overflow-x-auto pb-2">
+      {!showProfile && (
+        <>
+          <div className="flex gap-2 mb-6 overflow-x-auto pb-2">
         {styles.map(style => (
           <button
             key={style.id}
@@ -202,37 +352,47 @@ const PersonOutfit = () => {
         ))}
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
-        {outfits[selectedStyle].map(outfit => (
-          <div
-            key={outfit.id}
-            onClick={() => setSelectedOutfit(outfit)}
-            className="bg-white rounded-2xl overflow-hidden card-shadow smooth-transition cursor-pointer"
-          >
-            <div className="relative pb-[120%]">
-              <img
-                src={outfit.image}
-                alt={outfit.name}
-                className="absolute inset-0 w-full h-full object-cover"
-              />
-              <button className="absolute top-2 right-2 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-md">
-                <i className="far fa-heart text-primary"></i>
-              </button>
-            </div>
-            <div className="p-3">
-              <h3 className="text-sm font-semibold text-gray-800 mb-1 line-clamp-1">
-                {outfit.name}
-              </h3>
-              <div className="flex items-center justify-between">
-                <span className="text-primary font-bold">{outfit.price}</span>
-                <button className="w-7 h-7 bg-primary rounded-full flex items-center justify-center">
-                  <i className="fas fa-plus text-white text-xs"></i>
-                </button>
+          <div className="grid grid-cols-2 gap-4">
+            {outfits[selectedStyle].map(outfit => (
+              <div
+                key={outfit.id}
+                onClick={() => isLoggedIn ? setSelectedOutfit(outfit) : handleLogin()}
+                className="bg-white rounded-2xl overflow-hidden card-shadow smooth-transition cursor-pointer"
+              >
+                <div className="relative pb-[120%]">
+                  <img
+                    src={outfit.image}
+                    alt={outfit.name}
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                  <button className="absolute top-2 right-2 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-md">
+                    <i className="far fa-heart text-primary"></i>
+                  </button>
+                  {!isLoggedIn && (
+                    <div className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">
+                      <div className="bg-white rounded-full px-4 py-2 flex items-center gap-2">
+                        <i className="fas fa-lock text-primary"></i>
+                        <span className="text-sm font-medium text-gray-800">登录试穿</span>
+                      </div>
+                    </div>
+                  )}
+                </div>
+                <div className="p-3">
+                  <h3 className="text-sm font-semibold text-gray-800 mb-1 line-clamp-1">
+                    {outfit.name}
+                  </h3>
+                  <div className="flex items-center justify-between">
+                    <span className="text-primary font-bold">{outfit.price}</span>
+                    <button className="w-7 h-7 bg-primary rounded-full flex items-center justify-center">
+                      <i className="fas fa-plus text-white text-xs"></i>
+                    </button>
+                  </div>
+                </div>
               </div>
-            </div>
+            ))}
           </div>
-        ))}
-      </div>
+        </>
+      )}
     </div>
   );
 };
