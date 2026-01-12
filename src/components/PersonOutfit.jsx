@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 
 const PersonOutfit = () => {
   const [selectedStyle, setSelectedStyle] = useState('casual');
+  const [selectedOutfit, setSelectedOutfit] = useState(null);
 
   const styles = [
     { id: 'casual', name: '休闲风', icon: 'fa-tshirt' },
@@ -39,6 +40,77 @@ const PersonOutfit = () => {
 
   return (
     <div className="px-4 pt-6 pb-4">
+      {selectedOutfit ? (
+        <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4" onClick={() => setSelectedOutfit(null)}>
+          <div className="bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
+            <div className="relative">
+              <img
+                src={selectedOutfit.image}
+                alt={selectedOutfit.name}
+                className="w-full h-[60vh] object-cover rounded-t-3xl"
+              />
+              <button
+                onClick={() => setSelectedOutfit(null)}
+                className="absolute top-4 right-4 w-10 h-10 bg-white rounded-full flex items-center justify-center shadow-lg"
+              >
+                <i className="fas fa-times text-gray-600"></i>
+              </button>
+            </div>
+            <div className="p-6">
+              <h2 className="text-2xl font-bold text-gray-800 mb-2">{selectedOutfit.name}</h2>
+              <div className="flex items-center justify-between mb-4">
+                <span className="text-3xl font-bold text-primary">{selectedOutfit.price}</span>
+                <div className="flex gap-2">
+                  <button className="w-12 h-12 border-2 border-primary text-primary rounded-full flex items-center justify-center smooth-transition active:scale-95">
+                    <i className="far fa-heart text-xl"></i>
+                  </button>
+                  <button className="w-12 h-12 bg-primary text-white rounded-full flex items-center justify-center smooth-transition active:scale-95">
+                    <i className="fas fa-share-alt"></i>
+                  </button>
+                </div>
+              </div>
+              <div className="mb-6">
+                <h3 className="text-lg font-semibold text-gray-800 mb-3">搭配详情</h3>
+                <div className="space-y-2 text-sm text-gray-600">
+                  <div className="flex items-center gap-2">
+                    <i className="fas fa-tshirt text-primary"></i>
+                    <span>上衣: 优质棉质面料,舒适透气</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <i className="fas fa-socks text-primary"></i>
+                    <span>裤装: 修身剪裁,展现完美身材</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <i className="fas fa-shoe-prints text-primary"></i>
+                    <span>鞋履: 时尚百搭,舒适耐穿</span>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <i className="fas fa-gem text-primary"></i>
+                    <span>配饰: 精致点缀,提升整体质感</span>
+                  </div>
+                </div>
+              </div>
+              <div className="mb-6">
+                <h3 className="text-lg font-semibold text-gray-800 mb-3">尺码选择</h3>
+                <div className="flex gap-2">
+                  {['S', 'M', 'L', 'XL'].map(size => (
+                    <button
+                      key={size}
+                      className="flex-1 py-2 border-2 border-gray-200 rounded-lg text-sm font-medium text-gray-700 smooth-transition active:border-primary active:text-primary"
+                    >
+                      {size}
+                    </button>
+                  ))}
+                </div>
+              </div>
+              <button className="w-full bg-gradient-to-r from-primary to-secondary text-white py-4 rounded-full text-lg font-semibold smooth-transition active:scale-98">
+                立即购买
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
       <div className="mb-6">
         <h1 className="text-2xl font-bold text-gray-800 mb-2">人物搭配</h1>
         <p className="text-sm text-gray-500">发现你的专属风格</p>
@@ -65,7 +137,8 @@ const PersonOutfit = () => {
         {outfits[selectedStyle].map(outfit => (
           <div
             key={outfit.id}
-            className="bg-white rounded-2xl overflow-hidden card-shadow smooth-transition"
+            onClick={() => setSelectedOutfit(outfit)}
+            className="bg-white rounded-2xl overflow-hidden card-shadow smooth-transition cursor-pointer"
           >
             <div className="relative pb-[120%]">
               <img
