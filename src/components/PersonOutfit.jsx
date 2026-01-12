@@ -3,6 +3,8 @@ import React, { useState } from 'react';
 const PersonOutfit = () => {
   const [selectedStyle, setSelectedStyle] = useState('casual');
   const [selectedOutfit, setSelectedOutfit] = useState(null);
+  const [currentWearing, setCurrentWearing] = useState(null);
+  const [showAvatar, setShowAvatar] = useState(true);
 
   const styles = [
     { id: 'casual', name: '休闲风', icon: 'fa-tshirt' },
@@ -13,33 +15,90 @@ const PersonOutfit = () => {
 
   const outfits = {
     casual: [
-      { id: 1, name: '清新白T套装', image: 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=400', price: '¥299' },
-      { id: 2, name: '牛仔休闲装', image: 'https://images.unsplash.com/photo-1542272604-787c3835535d?w=400', price: '¥399' },
-      { id: 3, name: '舒适卫衣组合', image: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400', price: '¥349' },
-      { id: 4, name: '简约条纹装', image: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400', price: '¥279' }
+      { id: 1, name: '清新白T套装', image: 'https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=400', price: '¥299', color: '#FFFFFF' },
+      { id: 2, name: '牛仔休闲装', image: 'https://images.unsplash.com/photo-1542272604-787c3835535d?w=400', price: '¥399', color: '#4A90E2' },
+      { id: 3, name: '舒适卫衣组合', image: 'https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=400', price: '¥349', color: '#FFB6C1' },
+      { id: 4, name: '简约条纹装', image: 'https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400', price: '¥279', color: '#87CEEB' }
     ],
     formal: [
-      { id: 5, name: '经典西装套装', image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=400', price: '¥899' },
-      { id: 6, name: '优雅连衣裙', image: 'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=400', price: '¥699' },
-      { id: 7, name: '商务衬衫套装', image: 'https://images.unsplash.com/photo-1488161628813-04466f872be2?w=400', price: '¥599' },
-      { id: 8, name: '职业套裙', image: 'https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?w=400', price: '¥799' }
+      { id: 5, name: '经典西装套装', image: 'https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=400', price: '¥899', color: '#2C3E50' },
+      { id: 6, name: '优雅连衣裙', image: 'https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?w=400', price: '¥699', color: '#E74C3C' },
+      { id: 7, name: '商务衬衫套装', image: 'https://images.unsplash.com/photo-1488161628813-04466f872be2?w=400', price: '¥599', color: '#3498DB' },
+      { id: 8, name: '职业套裙', image: 'https://images.unsplash.com/photo-1487222477894-8943e31ef7b2?w=400', price: '¥799', color: '#34495E' }
     ],
     sport: [
-      { id: 9, name: '运动套装', image: 'https://images.unsplash.com/photo-1556906781-9a412961c28c?w=400', price: '¥399' },
-      { id: 10, name: '瑜伽健身装', image: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400', price: '¥329' },
-      { id: 11, name: '跑步装备', image: 'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=400', price: '¥449' },
-      { id: 12, name: '篮球运动装', image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400', price: '¥499' }
+      { id: 9, name: '运动套装', image: 'https://images.unsplash.com/photo-1556906781-9a412961c28c?w=400', price: '¥399', color: '#FF6B6B' },
+      { id: 10, name: '瑜伽健身装', image: 'https://images.unsplash.com/photo-1518611012118-696072aa579a?w=400', price: '¥329', color: '#9B59B6' },
+      { id: 11, name: '跑步装备', image: 'https://images.unsplash.com/photo-1571902943202-507ec2618e8f?w=400', price: '¥449', color: '#1ABC9C' },
+      { id: 12, name: '篮球运动装', image: 'https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=400', price: '¥499', color: '#F39C12' }
     ],
     street: [
-      { id: 13, name: '潮流卫衣', image: 'https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?w=400', price: '¥459' },
-      { id: 14, name: '嘻哈风套装', image: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400', price: '¥599' },
-      { id: 15, name: '复古夹克', image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400', price: '¥699' },
-      { id: 16, name: '街头工装', image: 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=400', price: '¥549' }
+      { id: 13, name: '潮流卫衣', image: 'https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?w=400', price: '¥459', color: '#E67E22' },
+      { id: 14, name: '嘻哈风套装', image: 'https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400', price: '¥599', color: '#95A5A6' },
+      { id: 15, name: '复古夹克', image: 'https://images.unsplash.com/photo-1551028719-00167b16eac5?w=400', price: '¥699', color: '#8E44AD' },
+      { id: 16, name: '街头工装', image: 'https://images.unsplash.com/photo-1539533018447-63fcce2678e3?w=400', price: '¥549', color: '#16A085' }
     ]
+  };
+
+  const handleTryOn = (outfit) => {
+    setCurrentWearing(outfit);
+    setSelectedOutfit(null);
   };
 
   return (
     <div className="px-4 pt-6 pb-4">
+      {showAvatar && (
+        <div className="mb-6 bg-gradient-to-br from-pink-100 to-purple-100 rounded-3xl p-6 card-shadow">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="text-lg font-bold text-gray-800">虚拟试衣间</h2>
+            <button
+              onClick={() => setCurrentWearing(null)}
+              className="text-sm text-primary font-medium"
+            >
+              重置
+            </button>
+          </div>
+          <div className="relative w-48 h-64 mx-auto">
+            <svg viewBox="0 0 200 280" className="w-full h-full">
+              <defs>
+                <linearGradient id="skinGradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" style={{ stopColor: '#FFE4C4', stopOpacity: 1 }} />
+                  <stop offset="100%" style={{ stopColor: '#FFDAB9', stopOpacity: 1 }} />
+                </linearGradient>
+              </defs>
+              <ellipse cx="100" cy="50" rx="35" ry="40" fill="url(#skinGradient)" />
+              <circle cx="85" cy="45" r="4" fill="#2C3E50" />
+              <circle cx="115" cy="45" r="4" fill="#2C3E50" />
+              <path d="M 85 55 Q 100 60 115 55" stroke="#FF6B9D" strokeWidth="2" fill="none" strokeLinecap="round" />
+              <ellipse cx="75" cy="48" rx="8" ry="6" fill="#FFB6C1" opacity="0.3" />
+              <ellipse cx="125" cy="48" rx="8" ry="6" fill="#FFB6C1" opacity="0.3" />
+              <path d="M 70 30 Q 100 20 130 30" fill="#2C3E50" />
+              <rect 
+                x="60" 
+                y="90" 
+                width="80" 
+                height="100" 
+                rx="15" 
+                fill={currentWearing ? currentWearing.color : '#FFB6C1'}
+                opacity="0.9"
+              />
+              <rect x="50" y="100" width="20" height="80" rx="10" fill={currentWearing ? currentWearing.color : '#FFB6C1'} opacity="0.8" />
+              <rect x="130" y="100" width="20" height="80" rx="10" fill={currentWearing ? currentWearing.color : '#FFB6C1'} opacity="0.8" />
+              <rect x="70" y="190" width="25" height="80" rx="12" fill="#4A90E2" opacity="0.8" />
+              <rect x="105" y="190" width="25" height="80" rx="12" fill="#4A90E2" opacity="0.8" />
+              <ellipse cx="82" cy="270" rx="15" ry="8" fill="#2C3E50" />
+              <ellipse cx="118" cy="270" rx="15" ry="8" fill="#2C3E50" />
+            </svg>
+          </div>
+          {currentWearing && (
+            <div className="mt-4 text-center">
+              <p className="text-sm text-gray-600">当前穿着</p>
+              <p className="text-base font-semibold text-gray-800">{currentWearing.name}</p>
+            </div>
+          )}
+        </div>
+      )}
+
       {selectedOutfit ? (
         <div className="fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center p-4" onClick={() => setSelectedOutfit(null)}>
           <div className="bg-white rounded-3xl max-w-md w-full max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
@@ -103,9 +162,19 @@ const PersonOutfit = () => {
                   ))}
                 </div>
               </div>
-              <button className="w-full bg-gradient-to-r from-primary to-secondary text-white py-4 rounded-full text-lg font-semibold smooth-transition active:scale-98">
-                立即购买
-              </button>
+              <div className="flex gap-3">
+                <button 
+                  onClick={() => handleTryOn(selectedOutfit)}
+                  className="flex-1 bg-gradient-to-r from-purple-500 to-pink-500 text-white py-4 rounded-full text-lg font-semibold smooth-transition active:scale-98"
+                >
+                  <i className="fas fa-tshirt mr-2"></i>
+                  试穿
+                </button>
+                <button className="flex-1 bg-gradient-to-r from-primary to-secondary text-white py-4 rounded-full text-lg font-semibold smooth-transition active:scale-98">
+                  <i className="fas fa-shopping-cart mr-2"></i>
+                  购买
+                </button>
+              </div>
             </div>
           </div>
         </div>
