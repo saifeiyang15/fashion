@@ -25,12 +25,12 @@ const PetAdoption = () => {
 
   return (
     <div className="px-4 pt-6 pb-4">
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-800 mb-2">宠物领养</h1>
+      <div className="mb-6 animate-slideInLeft">
+        <h1 className="text-2xl font-bold gradient-text mb-2">宠物领养</h1>
         <p className="text-sm text-gray-500">给它们一个温暖的家</p>
       </div>
 
-      <div className="flex gap-2 mb-6 overflow-x-auto pb-2">
+      <div className="flex gap-2 mb-6 overflow-x-auto pb-2 stagger-animation">
         {types.map(type => (
           <button
             key={type.id}
@@ -47,11 +47,11 @@ const PetAdoption = () => {
         ))}
       </div>
 
-      <div className="space-y-4">
+      <div className="space-y-4 stagger-animation">
         {filteredPets.map(pet => (
           <div
             key={pet.id}
-            className="bg-white rounded-2xl overflow-hidden card-shadow smooth-transition flex"
+            className="bg-white rounded-2xl overflow-hidden card-shadow smooth-transition flex hover-lift"
           >
             <div className="w-32 h-32 flex-shrink-0">
               <img
@@ -86,11 +86,11 @@ const PetAdoption = () => {
                 </div>
               </div>
               <div className="flex gap-2">
-                <button className="flex-1 bg-primary text-white py-2 rounded-full text-sm font-medium smooth-transition active:scale-95">
+                <button className="flex-1 bg-primary text-white py-2 rounded-full text-sm font-medium smooth-transition active:scale-95 hover:shadow-lg">
                   立即领养
                 </button>
-                <button className="w-10 h-10 border-2 border-primary text-primary rounded-full flex items-center justify-center smooth-transition active:scale-95">
-                  <i className="far fa-heart"></i>
+                <button className="w-10 h-10 border-2 border-primary text-primary rounded-full flex items-center justify-center smooth-transition active:scale-95 hover:scale-110">
+                  <i className="far fa-heart animate-pulse"></i>
                 </button>
               </div>
             </div>

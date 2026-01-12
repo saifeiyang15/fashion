@@ -80,16 +80,16 @@ const PersonOutfit = () => {
 
   return (
     <div className="px-4 pt-6 pb-4">
-      <div className="mb-6 flex items-center justify-between">
+      <div className="mb-6 flex items-center justify-between animate-slideInLeft">
         <div>
-          <h1 className="text-2xl font-bold text-gray-800">人物搭配</h1>
+          <h1 className="text-2xl font-bold gradient-text">人物搭配</h1>
           <p className="text-sm text-gray-500">发现你的专属风格</p>
         </div>
         {isLoggedIn ? (
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 animate-slideInRight">
             <button
               onClick={() => setShowProfile(!showProfile)}
-              className="flex items-center gap-2 bg-white rounded-full px-3 py-2 card-shadow smooth-transition active:scale-95"
+              className="flex items-center gap-2 bg-white rounded-full px-3 py-2 card-shadow smooth-transition active:scale-95 hover-lift"
             >
               <img
                 src={userInfo?.headImg}
@@ -102,7 +102,7 @@ const PersonOutfit = () => {
         ) : (
           <button
             onClick={handleLogin}
-            className="bg-gradient-to-r from-primary to-secondary text-white px-6 py-2 rounded-full text-sm font-semibold smooth-transition active:scale-95"
+            className="bg-gradient-to-r from-primary to-secondary text-white px-6 py-2 rounded-full text-sm font-semibold smooth-transition active:scale-95 animate-pulse"
           >
             <i className="fas fa-sign-in-alt mr-2"></i>
             登录
@@ -201,7 +201,7 @@ const PersonOutfit = () => {
       )}
 
       {showAvatar && isLoggedIn && (
-        <div className="mb-6 bg-gradient-to-br from-pink-100 to-purple-100 rounded-3xl p-6 card-shadow">
+        <div className="mb-6 bg-gradient-to-br from-pink-100 to-purple-100 rounded-3xl p-6 card-shadow animate-scaleIn">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg font-bold text-gray-800">虚拟试衣间</h2>
             <button
@@ -211,7 +211,7 @@ const PersonOutfit = () => {
               重置
             </button>
           </div>
-          <div className="relative w-48 h-64 mx-auto">
+          <div className="relative w-48 h-64 mx-auto animate-float">
             <svg viewBox="0 0 200 280" className="w-full h-full">
               <defs>
                 <linearGradient id="skinGradient" x1="0%" y1="0%" x2="0%" y2="100%">
@@ -335,7 +335,7 @@ const PersonOutfit = () => {
 
       {!showProfile && (
         <>
-          <div className="flex gap-2 mb-6 overflow-x-auto pb-2">
+          <div className="flex gap-2 mb-6 overflow-x-auto pb-2 stagger-animation">
         {styles.map(style => (
           <button
             key={style.id}
@@ -352,12 +352,12 @@ const PersonOutfit = () => {
         ))}
       </div>
 
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-2 gap-4 stagger-animation">
             {outfits[selectedStyle].map(outfit => (
               <div
                 key={outfit.id}
                 onClick={() => isLoggedIn ? setSelectedOutfit(outfit) : handleLogin()}
-                className="bg-white rounded-2xl overflow-hidden card-shadow smooth-transition cursor-pointer"
+                className="bg-white rounded-2xl overflow-hidden card-shadow smooth-transition cursor-pointer hover-lift"
               >
                 <div className="relative pb-[120%]">
                   <img
@@ -365,8 +365,8 @@ const PersonOutfit = () => {
                     alt={outfit.name}
                     className="absolute inset-0 w-full h-full object-cover"
                   />
-                  <button className="absolute top-2 right-2 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-md">
-                    <i className="far fa-heart text-primary"></i>
+                  <button className="absolute top-2 right-2 w-8 h-8 bg-white rounded-full flex items-center justify-center shadow-md smooth-transition hover:scale-110 active:scale-95">
+                    <i className="far fa-heart text-primary animate-pulse"></i>
                   </button>
                   {!isLoggedIn && (
                     <div className="absolute inset-0 bg-black bg-opacity-40 flex items-center justify-center">

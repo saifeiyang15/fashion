@@ -39,12 +39,12 @@ const PetOutfit = () => {
 
   return (
     <div className="px-4 pt-6 pb-4">
-      <div className="mb-6">
-        <h1 className="text-2xl font-bold text-gray-800 mb-2">宠物搭配</h1>
+      <div className="mb-6 animate-slideInLeft">
+        <h1 className="text-2xl font-bold gradient-text mb-2">宠物搭配</h1>
         <p className="text-sm text-gray-500">让爱宠更加时尚可爱</p>
       </div>
 
-      <div className="flex gap-2 mb-6 overflow-x-auto pb-2">
+      <div className="flex gap-2 mb-6 overflow-x-auto pb-2 stagger-animation">
         {categories.map(category => (
           <button
             key={category.id}
@@ -61,11 +61,11 @@ const PetOutfit = () => {
         ))}
       </div>
 
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-2 gap-4 stagger-animation">
         {products[selectedCategory].map(product => (
           <div
             key={product.id}
-            className="bg-white rounded-2xl overflow-hidden card-shadow smooth-transition"
+            className="bg-white rounded-2xl overflow-hidden card-shadow smooth-transition hover-lift"
           >
             <div className="relative pb-[100%]">
               <img
@@ -73,8 +73,8 @@ const PetOutfit = () => {
                 alt={product.name}
                 className="absolute inset-0 w-full h-full object-cover"
               />
-              <div className="absolute top-2 right-2 bg-white px-2 py-1 rounded-full flex items-center gap-1 shadow-md">
-                <i className="fas fa-star text-yellow-400 text-xs"></i>
+              <div className="absolute top-2 right-2 bg-white px-2 py-1 rounded-full flex items-center gap-1 shadow-md glass-effect">
+                <i className="fas fa-star text-yellow-400 text-xs animate-pulse"></i>
                 <span className="text-xs font-semibold text-gray-700">{product.rating}</span>
               </div>
             </div>
@@ -84,7 +84,7 @@ const PetOutfit = () => {
               </h3>
               <div className="flex items-center justify-between">
                 <span className="text-primary font-bold text-base">{product.price}</span>
-                <button className="bg-gradient-to-r from-primary to-secondary text-white px-4 py-1.5 rounded-full text-xs font-medium smooth-transition active:scale-95">
+                <button className="bg-gradient-to-r from-primary to-secondary text-white px-4 py-1.5 rounded-full text-xs font-medium smooth-transition active:scale-95 hover:shadow-lg">
                   加入购物车
                 </button>
               </div>

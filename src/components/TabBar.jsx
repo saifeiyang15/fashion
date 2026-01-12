@@ -8,17 +8,17 @@ const TabBar = ({ activeTab, onTabChange }) => {
   ];
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 safe-area-bottom">
+    <div className="fixed bottom-0 left-0 right-0 bg-white border-t border-gray-200 safe-area-bottom glass-effect">
       <div className="flex justify-around items-center h-16 max-w-md mx-auto">
         {tabs.map(tab => (
           <button
             key={tab.id}
             onClick={() => onTabChange(tab.id)}
             className={`flex flex-col items-center justify-center flex-1 h-full smooth-transition ${
-              activeTab === tab.id ? 'text-primary' : 'text-gray-400'
+              activeTab === tab.id ? 'text-primary scale-110' : 'text-gray-400'
             }`}
           >
-            <i className={`fas ${tab.icon} text-xl mb-1`}></i>
+            <i className={`fas ${tab.icon} text-xl mb-1 ${activeTab === tab.id ? 'animate-bounce' : ''}`}></i>
             <span className="text-xs font-medium">{tab.label}</span>
           </button>
         ))}
